@@ -10,7 +10,7 @@ inline int idx(int i, int j, int cols) { //inline-вставь код этой �
     return i * cols + j; 
 }
 void multiplyMatrices(const double* A, const double* B, double* C, int rows) {
-    //обнуление результата
+    //зануление
     for (int i = 0; i < rows; i++)
         for (int j = 0; j < rows; j++)
             C[idx(i, j, rows)] = 0.0;
@@ -37,11 +37,11 @@ int main() {
         return 1;
     }
 
-    // Размерности введены с клавиатуры -> выделяем память под одномерный массив M*M
-    int size = M * M;                     // всего элементов
-    double* A = new double[size]();       // () — зануление
+    //выделяем память под одномерный массив M*M
+    int size = M * M;                     //всего элементов
+    double* A = new double[size]();       //зануление
 
-    // ввод матрицы построчно (i — строка, j — столбец)
+    //ввод матрицы построчно
     cout << "Enter the matrix " << M << "x" << N << ":" << endl;
     for (int i = 0; i < M; i++)
         for (int j = 0; j < M; j++)
@@ -57,14 +57,14 @@ int main() {
         return 52;
     }
 
-    //result — копия A (это A^1)
+    //result—копия A
     double* result = new double[size];
     for (int p = 0; p < size; p++)
         result[p] = A[p];
 
-    // возведение в степень
+    //возведение в степень
     for (int power = 2; power <= n; power++) {
-        double* temp = new double[size]();       //temp = result * A
+        double* temp = new double[size]();       //temp=result*A
         multiplyMatrices(result, A, temp, M);
 
         delete[] result;                         //освобождаем старый result
